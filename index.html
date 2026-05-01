@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Similarity in Geometry | Form Two Mathematics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fc 0%, #e9eef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Poppins', 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .master-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header & intro */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(145deg, #0f2b3d, #1b4f72);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #1e5a7d;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #2c3e50;
+            max-width: 700px;
+            margin: 0.5rem auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* two column layout: lesson + quiz */
+        .similarity-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .lesson-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            transition: transform 0.2s;
+        }
+
+        .quiz-panel {
+            flex: 1.8;
+            min-width: 320px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem 1.8rem;
+        }
+
+        /* lesson styling */
+        .lesson-header {
+            background: #1b4f72;
+            padding: 1.2rem 1.8rem;
+            color: white;
+        }
+
+        .lesson-header h2 {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lesson-content {
+            padding: 1.8rem;
+        }
+
+        .sim-card {
+            background: #f0f6fa;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.6rem;
+            border-left: 6px solid #2c7da0;
+        }
+
+        .sim-card h3 {
+            color: #1b4f72;
+            margin-bottom: 0.6rem;
+            font-size: 1.3rem;
+        }
+
+        .formula {
+            background: #e6f4f0;
+            padding: 0.7rem 1rem;
+            border-radius: 1.2rem;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 1rem 0;
+            color: #0a3b4b;
+        }
+
+        .example {
+            background: #fff6e0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .scale-badge {
+            display: inline-flex;
+            background: #2c7da0;
+            color: white;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #cbdbe6;
+        }
+
+        /* quiz styling */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 0.8rem;
+        }
+
+        .quiz-header h2 {
+            color: #1e3c5c;
+            font-size: 1.7rem;
+        }
+
+        .score-indicator {
+            background: #1b4f72;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2edf2;
+            transition: all 0.2s;
+        }
+
+        .q-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #0f2b3d;
+            margin-bottom: 0.9rem;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .q-num {
+            background: #2c7da0;
+            color: white;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-left: 0.3rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            background: #fbfefc;
+            border-radius: 1.5rem;
+            border: 1px solid #dde6ef;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #e9f2f9;
+            transform: translateX(6px);
+            border-color: #8bb3cf;
+        }
+
+        input[type="radio"] {
+            accent-color: #1b6b87;
+            width: 1rem;
+            height: 1rem;
+            cursor: pointer;
+        }
+
+        .feedback {
+            margin-top: 0.7rem;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 1rem;
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #2c7da0;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background: #1b5a79;
+            transform: scale(0.97);
+        }
+
+        .reset-btn {
+            background: #5f6c7a;
+        }
+
+        .reset-btn:hover {
+            background: #3e4a5a;
+        }
+
+        .info-note {
+            background: #eef2fa;
+            border-radius: 1rem;
+            padding: 0.7rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #2c4b66;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #5a6e7c;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 1rem;
+            }
+            .quiz-panel {
+                padding: 1rem;
+            }
+            .option {
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="master-container">
+    <div class="hero">
+        <div class="hero-badge">📐 Form Two Mathematics</div>
+        <h1>✨ Similarity in Geometry ✨</h1>
+        <p>Understand similar figures, scale factors, proportional sides & corresponding angles — then test yourself with 10 quiz questions!</p>
+    </div>
+
+    <div class="similarity-grid">
+        <!-- LEFT PANEL: LESSON + CONCEPTS -->
+        <div class="lesson-panel">
+            <div class="lesson-header">
+                <h2>📖 Similarity Essentials</h2>
+            </div>
+            <div class="lesson-content">
+                <div class="sim-card">
+                    <h3>🔷 What is Similarity?</h3>
+                    <p>Two figures are <strong>similar</strong> if they have the same shape, but not necessarily the same size. Their corresponding angles are <strong>equal</strong> and corresponding sides are <strong>proportional</strong>.</p>
+                    <div class="formula">∠A = ∠A' , ∠B = ∠B' , ∠C = ∠C' &nbsp;&nbsp; &nbsp; AB/A'B' = BC/B'C' = CA/C'A' = k</div>
+                    <p><span class="scale-badge">Scale factor k</span> ratio of any two corresponding lengths.</p>
+                </div>
+                
+                <div class="sim-card">
+                    <h3>📐 Scale Factor & Properties</h3>
+                    <p>If two triangles are similar with scale factor <strong>k</strong> :</p>
+                    <ul style="margin-left: 1.4rem; margin-top: 0.5rem;">
+                        <li>✔ Ratio of perimeters = <strong>k</strong></li>
+                        <li>✔ Ratio of areas = <strong>k²</strong></li>
+                        <li>✔ Corresponding medians, altitudes = <strong>k</strong></li>
+                    </ul>
+                    <div class="example">
+                        💡 <strong>Example:</strong> ∆ABC ~ ∆XYZ, AB = 4cm, XY = 6cm, then scale factor = 6/4 = 1.5 (enlargement). All sides multiply by 1.5.
+                    </div>
+                </div>
+
+                <div class="sim-card">
+                    <h3>🧩 Real-life Applications</h3>
+                    <p>Map scales, blueprints, model buildings, shadow problems, and photography all use similarity. If a model car is 1:24 scale, every real length is 24 times the model.</p>
+                    <div class="formula">Map distance : Actual distance = 1 : n</div>
+                </div>
+
+                <div class="sim-card">
+                    <h3>⚠️ Similar vs Congruent</h3>
+                    <p><strong>Congruent</strong> figures are exactly the same shape AND size (scale factor = 1). <strong>Similar</strong> figures are same shape but size may differ – they are a special case of similarity with k=1.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: 10 QUESTION QUIZ -->
+        <div class="quiz-panel">
+            <div class="quiz-header">
+                <h2>🧠 Similarity Quiz</h2>
+                <div class="score-indicator" id="liveScoreBadge">⭐ Score: 0/10</div>
+            </div>
+            <div id="quiz-questions-container">
+                <!-- dynamic 10 questions will appear here -->
+            </div>
+            <div class="btn-group">
+                <button id="submitQuizBtn">📝 Submit Answers</button>
+                <button id="resetQuizBtn" class="reset-btn">🔄 Clear & Reset</button>
+            </div>
+            <div class="info-note">
+                💡 After submission, you'll see detailed feedback and explanations. Each question tests similarity rules, scale factor, and proportions.
+            </div>
+        </div>
+    </div>
+    <footer>🔍 Similarity in Mathematics — build strong foundations for Form Two and beyond. Keep practicing!</footer>
+</div>
+
+<script>
+    // ---------- 10 QUIZ QUESTIONS (Form Two level, similarity focus) ----------
+    const QUIZ_DATA = [
+        {
+            text: "What does it mean for two polygons to be similar?",
+            options: [
+                "They have the same area and perimeter.",
+                "Their corresponding angles are equal and corresponding sides are proportional.",
+                "They have equal number of sides and equal side lengths.",
+                "One is a rotated version of the other with same size."
+            ],
+            correct: 1,
+            explanation: "Similar polygons must have equal corresponding angles AND proportional side lengths. Congruence is a special case of similarity."
+        },
+        {
+            text: "If two similar triangles have a side ratio of 2:5, what is the ratio of their perimeters?",
+            options: ["4:25", "2:5", "5:2", "2:7"],
+            correct: 1,
+            explanation: "Perimeter ratio equals the scale factor (side ratio) → 2:5."
+        },
+        {
+            text: "A rectangle 8 cm by 12 cm is similar to another rectangle with width 6 cm. Find the length of the second rectangle.",
+            options: ["9 cm", "10 cm", "4 cm", "6.5 cm"],
+            correct: 0,
+            explanation: "Scale factor = 6/8 = 0.75, so new length = 12 × 0.75 = 9 cm."
+        },
+        {
+            text: "Two triangles are similar. The area of the smaller triangle is 25 cm². The scale factor from small to large is 1:3. Find the area of the larger triangle.",
+            options: ["225 cm²", "75 cm²", "150 cm²", "300 cm²"],
+            correct: 0,
+            explanation: "Area scale = (scale factor)² = 3² = 9 → 25 × 9 = 225 cm²."
+        },
+        {
+            text: "Which condition is sufficient to prove two triangles are similar?",
+            options: [
+                "Two angles of one triangle equal two angles of another.",
+                "Two sides are proportional.",
+                "All sides are equal.",
+                "One angle and one side equal."
+            ],
+            correct: 0,
+            explanation: "AA (Angle-Angle) similarity: If two angles are equal, the third automatically matches, so triangles are similar."
+        },
+        {
+            text: "A model of a tower is 40 cm tall. The actual tower is 20 m tall. What is the scale factor of the model to the actual tower?",
+            options: ["1:50", "1:500", "1:20", "1:5"],
+            correct: 0,
+            explanation: "20 m = 2000 cm, scale = 40/2000 = 1/50 → 1:50."
+        },
+        {
+            text: "∆ABC ∼ ∆PQR. AB = 6 cm, PQ = 9 cm, and BC = 8 cm. Find QR.",
+            options: ["12 cm", "10 cm", "14 cm", "9 cm"],
+            correct: 0,
+            explanation: "Scale factor = 9/6 = 1.5, so QR = BC × 1.5 = 8 × 1.5 = 12 cm."
+        },
+        {
+            text: "If the scale factor between two similar figures is 3:4, what is the ratio of their areas?",
+            options: ["3:4", "9:16", "6:8", "16:9"],
+            correct: 1,
+            explanation: "Area ratio = (scale factor)² = 3²:4² = 9:16."
+        },
+        {
+            text: "A map uses a scale of 1:100,000. Two cities are 8 cm apart on the map. What is the actual distance in kilometers?",
+            options: ["8 km", "80 km", "0.8 km", "800 km"],
+            correct: 0,
+            explanation: "Actual = 8 cm × 100,000 = 800,000 cm = 8,000 m = 8 km."
+        },
+        {
+            text: "Two isosceles triangles are always similar if:",
+            options: [
+                "Their base angles are equal.",
+                "They have one equal side.",
+                "They have equal perimeters.",
+                "Their vertex angle is 90°."
+            ],
+            correct: 0,
+            explanation: "If base angles are equal, then all angles match (AA similarity). Therefore the triangles are similar."
+        }
+    ];
+
+    // DOM elements
+    const container = document.getElementById('quiz-questions-container');
+    const submitBtn = document.getElementById('submitQuizBtn');
+    const resetBtn = document.getElementById('resetQuizBtn');
+    const scoreBadge = document.getElementById('liveScoreBadge');
+
+    let selectedAnswers = new Array(10).fill(null);   // stores selected option index per question
+    let quizSubmitted = false;
+    let currentScore = 0;
+
+    // Helper: render all questions dynamically
+    function renderQuiz() {
+        if (!container) return;
+        container.innerHTML = '';
+        QUIZ_DATA.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.dataset.qid = idx;
+
+            // question title
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'q-title';
+            titleDiv.innerHTML = `<span class="q-num">Q${idx+1}</span> ${escapeHtml(q.text)}`;
+            card.appendChild(titleDiv);
+
+            // options container
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'options';
+
+            q.options.forEach((opt, optIdx) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `quiz_q${idx}`;
+                radio.value = optIdx;
+                radio.id = `quiz_q${idx}_opt${optIdx}`;
+
+                // Pre-select if answer exists
+                if (selectedAnswers[idx] === optIdx && !quizSubmitted) {
+                    radio.checked = true;
+                } else if (selectedAnswers[idx] === optIdx && quizSubmitted) {
+                    radio.checked = true;  // keep checked after submit / but allow resets
+                }
+
+                // Event listener: update memory but if quiz is submitted, reset submission state automatically
+                radio.addEventListener('change', (e) => {
+                    if (quizSubmitted) {
+                        // if user changes any answer after submission, we clear submitted mode and remove feedback
+                        disableSubmittedMode();
+                        // after resetting, set the new answer
+                        selectedAnswers[idx] = optIdx;
+                        // re-render to show fresh state without feedbacks
+                        renderQuiz();
+                        updateScoreBoardOnly(0);
+                    } else {
+                        selectedAnswers[idx] = optIdx;
+                        // update score preview optionally (live preview is optional)
+                        if(!quizSubmitted) updateScoreBoardOnly(computeRawScore());
+                    }
+                });
+
+                const label = document.createElement('label');
+                label.htmlFor = `quiz_q${idx}_opt${optIdx}`;
+                label.innerText = `${String.fromCharCode(65+optIdx)}. ${escapeHtml(opt)}`;
+
+                optionDiv.appendChild(radio);
+                optionDiv.appendChild(label);
+                optsDiv.appendChild(optionDiv);
+            });
+
+            card.appendChild(optsDiv);
+
+            // feedback area
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+            feedbackDiv.id = `fb-${idx}`;
+            card.appendChild(feedbackDiv);
+
+            container.appendChild(card);
+        });
+
+        // if quizSubmitted true, show feedbacks with explanations (call after render)
+        if (quizSubmitted) {
+            showAllFeedbacksAndScore();
+        } else {
+            // neutral feedback for unanswered
+            for (let i = 0; i < QUIZ_DATA.length; i++) {
+                const fbDiv = document.getElementById(`fb-${i}`);
+                if (fbDiv) {
+                    fbDiv.innerHTML = `<span style="color:#6c757d;">✨ Select an answer — after submit you'll see detailed explanation.</span>`;
+                }
+            }
+            const raw = computeRawScore();
+            updateScoreBoardOnly(raw);
+        }
+    }
+
+    // compute raw score (without considering quizSubmitted flag)
+    function computeRawScore() {
+        let correct = 0;
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+            if (selectedAnswers[i] !== null && selectedAnswers[i] === QUIZ_DATA[i].correct) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+
+    // update the badge with given score
+    function updateScoreBoardOnly(score) {
+        if (scoreBadge) {
+            scoreBadge.innerHTML = `⭐ Score: ${score}/${QUIZ_DATA.length}`;
+        }
+        currentScore = score;
+    }
+
+    // display feedback for each question (after submission)
+    function showAllFeedbacksAndScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+            const selected = selectedAnswers[i];
+            const qData = QUIZ_DATA[i];
+            const isCorrect = (selected !== null && selected === qData.correct);
+            if (isCorrect) correctCount++;
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (fbDiv) {
+                const correctAnswerText = qData.options[qData.correct];
+                if (selected === null) {
+                    fbDiv.innerHTML = `<span style="background:#ffe6e5; padding:0.2rem 0.8rem; border-radius:30px; display:inline-block;">❌ Not answered. Correct: ${escapeHtml(correctAnswerText)} <br> 📘 ${escapeHtml(qData.explanation)}</span>`;
+                } else if (isCorrect) {
+                    fbDiv.innerHTML = `<span style="background:#e0f7ea; padding:0.2rem 0.8rem; border-radius:30px; display:inline-block;">✓ Correct! ${escapeHtml(qData.explanation)}</span>`;
+                } else {
+                    fbDiv.innerHTML = `<span style="background:#ffe0db; padding:0.2rem 0.8rem; border-radius:30px; display:inline-block;">✗ Wrong. Your answer: ${escapeHtml(qData.options[selected])}. Correct: ${escapeHtml(correctAnswerText)}<br> 💡 ${escapeHtml(qData.explanation)}</span>`;
+                }
+            }
+        }
+        updateScoreBoardOnly(correctCount);
+    }
+
+    // disable submitted mode: clear all feedbacks, set flag false, and keep answers but remove feedback styles
+    function disableSubmittedMode() {
+        if (!quizSubmitted) return;
+        quizSubmitted = false;
+        // remove all feedback contents to neutral
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (fbDiv) {
+                fbDiv.innerHTML = `<span style="color:#6c757d;">✨ Select an answer — after submit you'll see detailed explanation.</span>`;
+            }
+        }
+        // recompute raw score preview
+        const rawScore = computeRawScore();
+        updateScoreBoardOnly(rawScore);
+    }
+
+    // submit action: collect current radio selections, set submitted flag, render feedbacks
+    function submitQuizAction() {
+        // collect latest selections from DOM
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+            const radios = document.querySelectorAll(`input[name="quiz_q${i}"]`);
+            let selectedVal = null;
+            for (let r of radios) {
+                if (r.checked) {
+                    selectedVal = parseInt(r.value);
+                    break;
+                }
+            }
+            selectedAnswers[i] = selectedVal;
+        }
+        quizSubmitted = true;
+        // re-render to apply feedback UI
+        renderQuiz();    // fresh render will call showAllFeedbacksAndScore inside because quizSubmitted true
+        // after render feedbacks appear
+        // additional: ensure score is up-to-date
+        const finalScore = computeRawScore();
+        updateScoreBoardOnly(finalScore);
+    }
+
+    // reset everything: clear answers, remove submission flag, re-render
+    function resetQuizAction() {
+        selectedAnswers.fill(null);
+        quizSubmitted = false;
+        currentScore = 0;
+        renderQuiz();  // neutral view with no feedbacks
+        updateScoreBoardOnly(0);
+        // Also after render, radios are all cleared
+    }
+
+    // helper to escape HTML
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // event binding
+    function bindEvents() {
+        if (submitBtn) submitBtn.addEventListener('click', submitQuizAction);
+        if (resetBtn) resetBtn.addEventListener('click', resetQuizAction);
+    }
+
+    // initial render
+    renderQuiz();
+    bindEvents();
+    // set initial score board
+    updateScoreBoardOnly(0);
+</script>
+</body>
+</html>
